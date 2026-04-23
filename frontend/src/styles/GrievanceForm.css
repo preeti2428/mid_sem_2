@@ -1,0 +1,65 @@
+.grievance-form-container {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.grievance-form-container h3 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.grievance-form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.grievance-form-container input,
+.grievance-form-container textarea,
+.grievance-form-container select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  font-family: inherit;
+  transition: border-color 0.3s;
+}
+
+.grievance-form-container input:focus,
+.grievance-form-container textarea:focus,
+.grievance-form-container select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+}
+
+.grievance-form-container textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.grievance-form-container button {
+  padding: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.grievance-form-container button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.grievance-form-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

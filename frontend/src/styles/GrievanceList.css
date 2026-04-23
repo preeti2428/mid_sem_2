@@ -1,0 +1,151 @@
+.grievances-container {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.grievances-container h3 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.grievances-list {
+  display: grid;
+  gap: 20px;
+}
+
+.grievance-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  transition: all 0.3s;
+  background-color: #fafafa;
+}
+
+.grievance-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.grievance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 15px;
+}
+
+.grievance-header h4 {
+  color: #333;
+  margin: 0;
+  flex: 1;
+  font-size: 18px;
+}
+
+.badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+}
+
+.status-pending {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.status-resolved {
+  background-color: #28a745;
+}
+
+.grievance-description {
+  color: #666;
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+.grievance-meta {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.category {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: bold;
+  color: white;
+}
+
+.category-academic {
+  background-color: #667eea;
+}
+
+.category-hostel {
+  background-color: #f093fb;
+}
+
+.category-transport {
+  background-color: #4facfe;
+}
+
+.category-other {
+  background-color: #999;
+}
+
+.date {
+  color: #999;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+}
+
+.grievance-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn-edit,
+.btn-delete {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.btn-edit {
+  background-color: #667eea;
+  color: white;
+}
+
+.btn-edit:hover {
+  background-color: #5568d3;
+  transform: translateY(-1px);
+}
+
+.btn-delete {
+  background-color: #ff6b6b;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #ff5252;
+  transform: translateY(-1px);
+}
+
+.no-grievances {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-size: 18px;
+}

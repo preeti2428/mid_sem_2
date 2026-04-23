@@ -1,53 +1,33 @@
-import React, { useEffect, useState } from "react";
-import StudentForm from "./components/StudentForm";
-import StudentList from "./components/StudentList";
-import { getStudents, addStudent, deleteStudent, updateStudent } from "./services/api";
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Register from "./components/Register";
+import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
+import "./App.css";
+
+// Protected Route Component
+const ProtectedRoute = ({ children }) => {
+  const token = localStorage.getItem("token");
+  return token ? children : <Navigate to="/login" />;
+};
 
 function App() {
-  const [students, setStudents] = useState([]);
-  const [editingStudent, setEditingStudent] = useState(null);
-
-  const fetchStudents = async () => {
-    const res = await getStudents();
-    setStudents(res.data);
-  };
-
-  useEffect(() => {
-    fetchStudents();
-  }, []);
-
-  const handleAdd = async (data) => {
-    await addStudent(data);
-    fetchStudents();
-  };
-
-  const handleDelete = async (id) => {
-    await deleteStudent(id);
-    fetchStudents();
-  };
-
-  const handleUpdate = async (id, data) => {
-    await updateStudent(id, data);
-    setEditingStudent(null);
-    fetchStudents();
-  };
-
   return (
-    <div>
-      <h2>Student Management System</h2>
-
-      <StudentForm
-        addStudent={handleAdd}
-        updateStudent={handleUpdate}
-        editingStudent={editingStudent}
-      />
-
-      <StudentList
-        students={students}
-        deleteStudent={handleDelete}
-        setEditingStudent={setEditingStudent}
-      />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/" element={<Navigate to="/dashboard" />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

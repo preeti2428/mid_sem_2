@@ -20,7 +20,13 @@ mongoose.connect(process.env.MONGO_URI)
 .catch((err) => console.log(err));
 
 // Routes import
+const authRoutes = require("./routes/authRoutes");
+const grievanceRoutes = require("./routes/grievanceRoutes");
 const studentRoutes = require("./routes/studentRoutes");
+
+// Use routes
+app.use("/api/auth", authRoutes);
+app.use("/api/grievances", grievanceRoutes);
 app.use("/api/students", studentRoutes);
 
 // Server start
